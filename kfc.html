@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KFC — Classic Menu (Demo)</title>
+  <meta name="description" content="KFC-style demo landing page — single-file HTML + CSS" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    /* Base / Reset */
+    :root{
+      --red:#c41e1e;
+      --dark:#1a1a1a;
+      --muted:#666;
+      --card-bg:#fff;
+      --page-bg: linear-gradient(180deg,#fff 0%, #fff 60%, #f7f7f7 100%);
+      --container-max:1100px;
+      --radius:12px;
+      --shadow: 0 8px 30px rgba(22,22,22,0.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Roboto", system-ui, -apple-system, "Segoe UI", "Montserrat", "Helvetica Neue", Arial;
+      color:var(--dark);
+      background:var(--page-bg);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;height:auto;display:block}
+
+    /* Layout */
+    .wrap{max-width:var(--container-max);margin:0 auto;padding:22px;}
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:12px 0;
+    }
+
+    /* Logo */
+    .logo{
+      display:flex;align-items:center;gap:12px;
+    }
+    .logo-badge{
+      width:56px;height:56px;border-radius:12px;background:linear-gradient(180deg,var(--red) 0%, #9f1515 100%);
+      display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:Montserrat;
+      box-shadow: 0 6px 18px rgba(196,30,30,0.25);
+      flex-shrink:0;
+    }
+    .brand{
+      display:flex;flex-direction:column;
+      line-height:1;
+    }
+    .brand .title{font-weight:700;font-size:16px;letter-spacing:0.6px}
+    .brand .sub{font-size:12px;color:var(--muted);margin-top:2px}
+
+    /* Nav */
+    nav{display:flex;gap:18px;align-items:center}
+    .nav-links{display:flex;gap:14px}
+    .btn{
+      padding:10px 14px;border-radius:10px;font-weight:600;border:0;cursor:pointer;
+      display:inline-flex;align-items:center;gap:8px;
+    }
+    .btn-primary{background:var(--red);color:#fff;box-shadow:var(--shadow)}
+    .btn-outline{background:transparent;border:1px solid #eee;padding:8px 12px;color:var(--dark)}
+
+    /* Mobile menu */
+    .hamburger{display:none;background:transparent;border:0;font-size:20px}
+    @media (max-width:820px){
+      .nav-links{display:none}
+      .hamburger{display:inline-flex}
+    }
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:28px;
+      align-items:center;
+      margin:28px 0 40px;
+    }
+    .hero-card{
+      background:linear-gradient(180deg,#fff 0%, #fff 100%);border-radius:18px;padding:28px;box-shadow:var(--shadow);
+    }
+    .hero h1{margin:0;font-size:34px;line-height:1.04;color:var(--dark);font-family:Montserrat}
+    .lead{color:var(--muted);margin-top:10px;font-size:15px}
+    .cta-row{display:flex;gap:12px;margin-top:18px}
+    .stats{display:flex;gap:18px;margin-top:22px}
+    .stat{background:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,0.04);min-width:110px}
+    .stat .n{font-weight:700;font-size:18px}
+    .stat .s{font-size:12px;color:var(--muted)}
+
+    /* Right card example product */
+    .card-product{
+      border-radius:16px;padding:18px;background:linear-gradient(0deg,#fff,#fff);box-shadow:var(--shadow);
+    }
+    .product-thumb{height:220px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:6px solid #fff;overflow:hidden;background:linear-gradient(180deg,#fef2f2,#fff)}
+    .price{font-weight:700;font-size:22px;margin-top:10px}
+    .product-meta{color:var(--muted);font-size:13px;margin-top:6px}
+
+    /* Menu grid */
+    .menu{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+    .menu-card{
+      background:var(--card-bg);border-radius:14px;padding:16px;box-shadow:0 6px 18px rgba(20,20,20,0.04);
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .menu-card h3{margin:0;font-size:16px}
+    .menu-card p{margin:0;color:var(--muted);font-size:13px}
+    .menu-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+    .add{background:#111;color:#fff;padding:8px 10px;border-radius:10px;font-weight:700;font-size:13px;border:0;cursor:pointer}
+
+    /* Footer */
+    footer{margin-top:40px;padding:28px 0;border-top:1px solid #eee;color:var(--muted)}
+    .footer-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .small{font-size:13px}
+
+    /* Responsive adjustments */
+    @media (max-width:1100px){
+      .hero{grid-template-columns:1fr 360px}
+      .menu{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:700px){
+      .wrap{padding:14px}
+      .hero{grid-template-columns:1fr;gap:16px}
+      .product-thumb{height:180px}
+      .menu{grid-template-columns:repeat(1,1fr)}
+      .brand .title{font-size:14px}
+    }
+
+    /* small utilities */
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid #fdecec;color:var(--red);font-weight:700;font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap" role="document">
+
+    <header>
+      <div class="logo" aria-label="Brand">
+        <div class="logo-badge" aria-hidden="true">KFC</div>
+        <div class="brand">
+          <div class="title">KFC – Classic</div>
+          <div class="sub">Finger lickin' demo</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary">
+        <div class="nav-links" role="navigation" aria-label="Main links">
+          <a href="#menu" class="small">Menu</a>
+          <a href="#offers" class="small">Offers</a>
+          <a href="#locations" class="small">Locations</a>
+        </div>
+
+        <button class="btn btn-outline" title="Order">Order Now</button>
+        <button class="hamburger" aria-label="Open menu" id="btn-menu">☰</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-card" role="region" aria-labelledby="hero-heading">
+          <h1 id="hero-heading">Crispy chicken, classic flavours.</h1>
+          <p class="lead">Deliciously seasoned chicken, sides and combo meals — prepared hot and ready. Explore our menu and offers.</p>
+
+          <div class="cta-row" role="group" aria-label="Primary actions">
+            <button class="btn btn-primary">Order Online</button>
+            <button class="btn btn-outline">View Menu</button>
+          </div>
+
+          <div class="stats" aria-hidden="true">
+            <div class="stat">
+              <div class="n">100+</div>
+              <div class="s">Cities</div>
+            </div>
+            <div class="stat">
+              <div class="n">2500+</div>
+              <div class="s">Stores</div>
+            </div>
+            <div class="stat">
+              <div class="n">Millions</div>
+              <div class="s">Meals served</div>
+            </div>
+          </div>
+
+          <div id="offers" style="margin-top:18px">
+            <span class="badge">Deal: Family Bucket</span>
+            <p class="small" style="margin-top:8px">Limited time offer — crispy pieces + sides. Add to cart from the menu on the right.</p>
+          </div>
+        </div>
+
+        <aside class="card-product" aria-label="Featured product">
+          <div class="product-thumb" role="img" aria-label="Crispy chicken image placeholder">
+            <!-- Placeholder SVG chicken drumstick -->
+            <svg width="140" height="140" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g fill="none" fill-rule="evenodd">
+                <circle cx="32" cy="32" r="30" fill="#fff"/>
+                <path d="M22 22c6-6 16-6 22 0 6 6 6 16 0 22l-22-22z" fill="#fdecec"/>
+                <rect x="12" y="42" width="12" height="10" rx="3" transform="rotate(-20 18 47)" fill="#fff"/>
+              </g>
+            </svg>
+          </div>
+
+          <div style="padding:6px 4px">
+            <div class="price">₹499 <span style="font-weight:400;font-size:13px;color:var(--muted)">/ Family</span></div>
+            <div class="product-meta">8 pieces + 2 large sides + 4 dips</div>
+
+            <div style="margin-top:14px;display:flex;gap:8px;align-items:center">
+              <button class="btn btn-primary" style="flex:1">Add to Cart</button>
+              <button class="btn btn-outline" style="padding:8px 10px">Customize</button>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="menu" aria-labelledby="menu-heading">
+        <h2 id="menu-heading" style="font-family:Montserrat;margin:0 0 12px;font-size:20px">Popular menu</h2>
+
+        <div class="menu" role="list">
+          <article class="menu-card" role="listitem" aria-label="Hot & Crispy">
+            <h3>Hot & Crispy Chicken</h3>
+            <p>Classic seasoned, double-coated and fried to golden crisp.</p>
+            <div class="menu-foot">
+              <div>₹129</div>
+              <button class="add" aria-label="Add Hot & Crispy to cart">Add</button>
+            </div>
+          </article>
+
+          <article class="menu-card" role="listitem" aria-label="Zinger Burger">
+            <h3>Zinger Burger</h3>
+            <p>Crispy chicken fillet, mayo and lettuce in a toasted bun.</p>
+            <div class="menu-foot">
+              <div>₹169</div>
+              <button class="add">Add</button>
+            </div>
+          </article>
+
+          <article class="menu-card" role="listitem" aria-label="Bucket Meal">
+            <h3>Bucket Meal</h3>
+            <p>6 pieces, fries, 2 dips — great for sharing.</p>
+            <div class="menu-foot">
+              <div>₹599</div>
+              <button class="add">Add</button>
+            </div>
+          </article>
+
+          <article class="menu-card" role="listitem" aria-label="Popcorn Chicken">
+            <h3>Popcorn Chicken</h3>
+            <p>Snackable bite-sized popcorn chicken — spicy & crunchy.</p>
+            <div class="menu-foot">
+              <div>₹99</div>
+              <button class="add">Add</button>
+            </div>
+          </article>
+
+          <article class="menu-card" role="listitem" aria-label="Crinkle Fries">
+            <h3>Crinkle Fries</h3>
+            <p>Lightly salted, perfectly crisp fries.</p>
+            <div class="menu-foot">
+              <div>₹59</div>
+              <button class="add">Add</button>
+            </div>
+          </article>
+
+          <article class="menu-card" role="listitem" aria-label="Cooler Drink">
+            <h3>Chilled Beverage</h3>
+            <p>Choose Coke / Sprite / Fanta (500 ml).</p>
+            <div class="menu-foot">
+              <div>₹49</div>
+              <button class="add">Add</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer role="contentinfo">
+        <div class="footer-grid">
+          <div>
+            <div class="title" style="font-weight:700">KFC — Demo</div>
+            <div class="small" style="margin-top:6px">This is a demo landing page for educational / design purposes only.</div>
+          </div>
+
+          <div style="display:flex;gap:24px;flex-wrap:wrap">
+            <div class="small">
+              <strong>Support</strong><br>
+              <a href="#contacts">Contact</a><br>
+              <a href="#faq">FAQ</a>
+            </div>
+
+            <div class="small">
+              <strong>Legal</strong><br>
+              <a href="#terms">Terms</a><br>
+              <a href="#privacy">Privacy</a>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;color:#999;font-size:13px">© <span id="year"></span> KFC Demo. All rights reserved (demo).</div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Small interactivity: mobile menu and year
+    (function(){
+      const btn = document.getElementById('btn-menu');
+      let open = false;
+      btn.addEventListener('click', ()=> {
+        open = !open;
+        // simple mobile menu: toggle nav links inline
+        const navLinks = document.querySelector('.nav-links');
+        if(open){
+          navLinks.style.display = 'flex';
+          navLinks.style.position = 'absolute';
+          navLinks.style.right = '22px';
+          navLinks.style.top = '76px';
+          navLinks.style.background = '#fff';
+          navLinks.style.padding = '12px';
+          navLinks.style.boxShadow = '0 8px 30px rgba(0,0,0,0.08)';
+          navLinks.style.flexDirection = 'column';
+          navLinks.style.borderRadius = '10px';
+        } else {
+          navLinks.removeAttribute('style');
+        }
+      });
+
+      // year
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
